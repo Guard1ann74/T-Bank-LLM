@@ -25,7 +25,7 @@
     * Установка зависимостей  
     ```bash
         pip install -r requirements.txt
-      ```
+    ```
 2.  **Шаг 1: Разметка данных**:
     ```bash
     data_preprocessing.py
