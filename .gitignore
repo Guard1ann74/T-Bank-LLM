@@ -1,0 +1,12 @@
+.venv/
+env/
+
+fine_tuned_model/
+
+submission/
+submission.csv
+
+__pycache__/
+*.pyc
+
+data/train_labeled.csv
