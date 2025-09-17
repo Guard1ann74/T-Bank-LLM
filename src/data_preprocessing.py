@@ -8,7 +8,7 @@ data_path = os.path.join(project_root, 'data')
 
 try:
     df_train = pd.read_csv(os.path.join(data_path, 'train.csv'))
-    print("Файл train.csv успешно загружен.")
+    print("Файл train.csv успешно загружен")
 except FileNotFoundError:
     print(f"Ошибка: Файл train.csv не найден. Убедитесь, что он находится по пути: {os.path.join(data_path, 'train.csv')}")
     exit()
@@ -38,4 +38,4 @@ df_train['category'] = df_train['text'].apply(categorize_review)
 os.makedirs(data_path, exist_ok=True)
 df_train.to_csv(os.path.join(data_path, 'train_labeled.csv'), index=False)
 
-print("Разметка завершена. Файл 'train_labeled.csv' успешно создан.")
+print("Разметка завершена. Файл 'train_labeled.csv' успешно создан")

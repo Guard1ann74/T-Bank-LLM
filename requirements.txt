@@ -1,10 +1,7 @@
 pandas
-torch
 transformers
 peft
-bitsandbytes
-accelerate
-trl
+torch
+numpy
 scikit-learn
-tqdm
 datasets

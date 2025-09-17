@@ -4,23 +4,19 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import os
 from peft import PeftModel
 from torch.utils.data import DataLoader, TensorDataset
-import numpy as np
 
-# Автоматически определяем путь к корневой папке проекта
+# Автоматическое определение пути к корневой папке проекта
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.dirname(current_dir)
 data_path = os.path.join(project_root, 'data')
 model_path = os.path.join(project_root, 'fine_tuned_model')
 submission_path = os.path.join(project_root, 'submission')
 
-# Создаем папку submission, если она не существует
 os.makedirs(submission_path, exist_ok=True)
 
-# Проверка доступности GPU
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(f"Используется устройство: {device}")
 
-# Определяем отображение меток
 labels = [
     "бытовая техника",
     "нет товара",
@@ -36,20 +32,13 @@ label_map = {i: label for i, label in enumerate(labels)}
 
 print("Загрузка модели и токенизатора...")
 try:
-    # Загружаем базовую модель
     base_model = AutoModelForSequenceClassification.from_pretrained("cointegrated/rubert-tiny2", num_labels=len(labels))
-
-    # Загружаем дообученную модель с LoRA
     model = PeftModel.from_pretrained(base_model, model_path)
     model.eval()
-
-    # Загружаем токенизатор
     tokenizer = AutoTokenizer.from_pretrained(model_path)
-
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-
-    print("Модель и токенизатор успешно загружены.")
+    print("Модель и токенизатор успешно загружены")
 except Exception as e:
     print(f"Ошибка при загрузке модели: {e}")
     exit()
@@ -59,9 +48,9 @@ try:
     df_test = pd.read_csv(os.path.join(data_path, 'test.csv'))
     df_test.dropna(subset=['text'], inplace=True)
     test_texts = df_test['text'].tolist()
-    print("Тестовый датасет успешно загружен.")
+    print("Тестовый датасет успешно загружен")
 except FileNotFoundError:
-    print("Ошибка: Файл 'test.csv' не найден. Убедитесь, что он находится в папке data.")
+    print("Ошибка: Файл 'test.csv' не найден")
     exit()
 
 
